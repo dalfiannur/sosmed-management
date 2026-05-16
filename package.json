@@ -1,0 +1,26 @@
+{
+  "name": "sosmed-management",
+  "version": "0.1.0",
+  "description": "SRC — Social Media Management (internal tool)",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bun --hot server/index.ts",
+    "build": "bun build src/index.html --outdir=dist --minify --sourcemap",
+    "start": "NODE_ENV=production bun server/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "^5.7.0"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}

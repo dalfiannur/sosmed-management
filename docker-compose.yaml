@@ -1,0 +1,27 @@
+services:
+  sosmed:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sosmed-management:latest
+    container_name: sosmed-management
+    restart: unless-stopped
+    ports:
+      - "${SOSMED_PORT:-3000}:3000"
+    volumes:
+      # :Z is required on SELinux hosts (Fedora/RHEL); no-op elsewhere
+      - ./data:/app/data:Z
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      SOSMED_DB_PATH: /app/data/sosmed.db
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "wget --no-verbose --tries=1 -qO/dev/null http://localhost:3000/api/accounts || exit 1",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
